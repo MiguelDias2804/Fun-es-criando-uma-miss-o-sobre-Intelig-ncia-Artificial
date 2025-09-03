@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missão Inteligência Artificial</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #222, #0080ff);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 10px 5px;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #ffdd00;
+      color: #000;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background-color: rgba(0,0,0,0.2);
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li button {
+      background-color: red;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
+
+    @media (min-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Missão Inteligência Artificial</h1>
+  <p>Liste tarefas ou ideias de IA que você quer aplicar no seu dia a dia:</p>
+  <input type="text" id="tarefaInput" placeholder="Digite sua ideia de IA">
+  <button onclick="adicionarTarefa()">Adicionar</button>
+
+  <ul id="listaTarefas"></ul>
+
+  <script>
+    const tarefas = [];
+
+    // Função para adicionar tarefa
+    function adicionarTarefa() {
+      const input = document.getElementById('tarefaInput');
+      const nomeTarefa = input.value.trim();
+      if (nomeTarefa === '') return;
+
+      const tarefa = { nome: nomeTarefa };
+      tarefas.push(tarefa);
+      input.value = '';
+      mostrarTarefas();
+    }
+
+    // Função para remover tarefa
+    function removerTarefa(index) {
+      tarefas.splice(index, 1);
+      mostrarTarefas();
+    }
+
+    // Função para mostrar tarefas no DOM
+    function mostrarTarefas() {
+      const lista = document.getElementById('listaTarefas');
+      lista.innerHTML = '';
+      tarefas.forEach((tarefa, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${tarefa.nome} <button onclick="removerTarefa(${index})">Remover</button>`;
+        lista.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
