@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Segurança de Senhas</title>
+  <title>Missão Inteligência Artificial</title>
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: linear-gradient(to bottom, #222, #555);
+      background: linear-gradient(to bottom, #222, #0080ff);
       color: #fff;
       text-align: center;
       padding: 20px;
@@ -19,7 +19,7 @@
 
     input, button {
       padding: 10px;
-      margin: 10px 0;
+      margin: 10px 5px;
       border-radius: 5px;
       border: none;
       font-size: 1rem;
@@ -31,67 +31,74 @@
       cursor: pointer;
     }
 
-    #resultado {
-      margin-top: 20px;
-      font-size: 1.2rem;
-      font-weight: bold;
+    ul {
+      list-style: none;
+      padding: 0;
     }
 
-    /* Mobile-first */
+    li {
+      background-color: rgba(0,0,0,0.2);
+      margin: 5px 0;
+      padding: 10px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    li button {
+      background-color: red;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
+
     @media (min-width: 600px) {
       h1 {
         font-size: 2rem;
-      }
-      #resultado {
-        font-size: 1.5rem;
       }
     }
   </style>
 </head>
 <body>
-  <h1>Verificador de Senhas Seguras</h1>
-  <p>Digite sua senha para analisar sua segurança:</p>
-  <input type="password" id="senhaInput" placeholder="Digite sua senha">
-  <br>
-  <button onclick="verificarSenha()">Verificar</button>
-  <div id="resultado"></div>
+  <h1>Missão Inteligência Artificial</h1>
+  <p>Liste tarefas ou ideias de IA que você quer aplicar no seu dia a dia:</p>
+  <input type="text" id="tarefaInput" placeholder="Digite sua ideia de IA">
+  <button onclick="adicionarTarefa()">Adicionar</button>
+
+  <ul id="listaTarefas"></ul>
 
   <script>
-    function verificarSenha() {
-      const senha = document.getElementById('senhaInput').value;
-      let forca = 0;
-      let mensagens = [];
+    const tarefas = [];
 
-      // Tamanho da senha
-      if (senha.length >= 8) forca += 2;
-      else mensagens.push("Use pelo menos 8 caracteres.");
+    // Função para adicionar tarefa
+    function adicionarTarefa() {
+      const input = document.getElementById('tarefaInput');
+      const nomeTarefa = input.value.trim();
+      if (nomeTarefa === '') return;
 
-      // Letras maiúsculas
-      if (/[A-Z]/.test(senha)) forca += 1;
-      else mensagens.push("Inclua letras maiúsculas.");
+      const tarefa = { nome: nomeTarefa };
+      tarefas.push(tarefa);
+      input.value = '';
+      mostrarTarefas();
+    }
 
-      // Letras minúsculas
-      if (/[a-z]/.test(senha)) forca += 1;
-      else mensagens.push("Inclua letras minúsculas.");
+    // Função para remover tarefa
+    function removerTarefa(index) {
+      tarefas.splice(index, 1);
+      mostrarTarefas();
+    }
 
-      // Números
-      if (/\d/.test(senha)) forca += 1;
-      else mensagens.push("Inclua números.");
-
-      // Símbolos especiais
-      if (/[\W_]/.test(senha)) forca += 2;
-      else mensagens.push("Inclua símbolos especiais (!, @, #, etc).");
-
-      let resultado = "";
-      if (forca <= 3) resultado = "Senha fraca 😟";
-      else if (forca <= 6) resultado = "Senha média 😐";
-      else resultado = "Senha forte 😃";
-
-      if (mensagens.length > 0) {
-        resultado += "<br>Dicas: <ul><li>" + mensagens.join("</li><li>") + "</li></ul>";
-      }
-
-      document.getElementById('resultado').innerHTML = resultado;
+    // Função para mostrar tarefas no DOM
+    function mostrarTarefas() {
+      const lista = document.getElementById('listaTarefas');
+      lista.innerHTML = '';
+      tarefas.forEach((tarefa, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${tarefa.nome} <button onclick="removerTarefa(${index})">Remover</button>`;
+        lista.appendChild(li);
+      });
     }
   </script>
 </body>
