@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Segurança de Senhas</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to bottom, #222, #555);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: none;
+      font-size: 1rem;
+    }
+
+    button {
+      background-color: #ffdd00;
+      color: #000;
+      cursor: pointer;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    /* Mobile-first */
+    @media (min-width: 600px) {
+      h1 {
+        font-size: 2rem;
+      }
+      #resultado {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Verificador de Senhas Seguras</h1>
+  <p>Digite sua senha para analisar sua segurança:</p>
+  <input type="password" id="senhaInput" placeholder="Digite sua senha">
+  <br>
+  <button onclick="verificarSenha()">Verificar</button>
+  <div id="resultado"></div>
+
+  <script>
+    function verificarSenha() {
+      const senha = document.getElementById('senhaInput').value;
+      let forca = 0;
+      let mensagens = [];
+
+      // Tamanho da senha
+      if (senha.length >= 8) forca += 2;
+      else mensagens.push("Use pelo menos 8 caracteres.");
+
+      // Letras maiúsculas
+      if (/[A-Z]/.test(senha)) forca += 1;
+      else mensagens.push("Inclua letras maiúsculas.");
+
+      // Letras minúsculas
+      if (/[a-z]/.test(senha)) forca += 1;
+      else mensagens.push("Inclua letras minúsculas.");
+
+      // Números
+      if (/\d/.test(senha)) forca += 1;
+      else mensagens.push("Inclua números.");
+
+      // Símbolos especiais
+      if (/[\W_]/.test(senha)) forca += 2;
+      else mensagens.push("Inclua símbolos especiais (!, @, #, etc).");
+
+      let resultado = "";
+      if (forca <= 3) resultado = "Senha fraca 😟";
+      else if (forca <= 6) resultado = "Senha média 😐";
+      else resultado = "Senha forte 😃";
+
+      if (mensagens.length > 0) {
+        resultado += "<br>Dicas: <ul><li>" + mensagens.join("</li><li>") + "</li></ul>";
+      }
+
+      document.getElementById('resultado').innerHTML = resultado;
+    }
+  </script>
+</body>
+</html>
